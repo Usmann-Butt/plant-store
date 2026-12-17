@@ -1,6 +1,12 @@
 import pg from 'pg';
 import 'dotenv/config';
 
-const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+const url = process.env.DATABASE_URL || '';
+const isLocal = url.includes('localhost');
+
+const pool = new pg.Pool({
+  connectionString: url,
+  ssl: isLocal ? false : { rejectUnauthorized: false },
+});
 
 export default pool;
